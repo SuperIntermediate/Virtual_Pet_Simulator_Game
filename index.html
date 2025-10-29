@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Pet Simulator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Virtual Pet Simulator</h1>
+      <div class="controls top-controls">
+        <label for="petType">Pet type</label>
+        <select id="petType" aria-label="Choose pet type">
+          <option value="cat" selected>Cat</option>
+          <option value="dog">Dog</option>
+          <option value="dragon">Dragon</option>
+        </select>
+
+        <!-- Animation selector removed: visuals now use images per state -->
+
+        <label for="petImage" class="file-label">Upload image</label>
+        <input id="petImage" type="file" accept="image/*" aria-label="Upload pet image" />
+
+        <button id="resetBtn" class="secondary">Reset</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="scene" aria-live="polite">
+        <div id="dayNight" class="day-night"></div>
+        <!-- Pet character now driven by images only -->
+        <div id="pet" class="pet pet-cat has-image" role="img" aria-label="Your virtual pet">
+          <img id="petImg" alt="Pet image" />
+        </div>
+        <div class="ground"></div>
+      </section>
+
+      <section class="hud">
+        <div class="status-group">
+          <div class="status">
+            <div class="status-label">
+              <span class="icon" aria-hidden="true">🍗</span> Hunger
+            </div>
+            <div class="bar" id="bar-hunger" role="progressbar" aria-label="Hunger" aria-valuemin="0" aria-valuemax="100">
+              <div class="fill"></div>
+              <div class="value" id="value-hunger">40</div>
+            </div>
+          </div>
+
+          <div class="status">
+            <div class="status-label">
+              <span class="icon" aria-hidden="true">😊</span> Happiness
+            </div>
+            <div class="bar" id="bar-happiness" role="progressbar" aria-label="Happiness" aria-valuemin="0" aria-valuemax="100">
+              <div class="fill"></div>
+              <div class="value" id="value-happiness">60</div>
+            </div>
+          </div>
+
+          <div class="status">
+            <div class="status-label">
+              <span class="icon" aria-hidden="true">⚡</span> Energy
+            </div>
+            <div class="bar" id="bar-energy" role="progressbar" aria-label="Energy" aria-valuemin="0" aria-valuemax="100">
+              <div class="fill"></div>
+              <div class="value" id="value-energy">60</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="feedBtn">Feed</button>
+          <button id="playBtn">Play</button>
+          <button id="sleepBtn">Sleep</button>
+        </div>
+
+        <div id="statusToast" class="toast" role="status" aria-live="polite"></div>
+
+        <div id="achievements" class="achievements" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Tip: Keep hunger low, happiness high, and manage energy!</small>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
